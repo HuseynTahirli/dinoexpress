@@ -1,0 +1,2493 @@
+<!DOCTYPE html>
+<!-- build-provenance
+  pipeline: /animated-website
+  generated-at: 2026-04-26T23:00:00Z
+  brief-source: arguments
+  mcp:
+    stitch: fired
+    firecrawl: skipped
+    magic: skipped
+  skills:
+    brand: fired
+    ui-ux-pro-max: fired
+    design-system: fired
+    design: fell-back
+    ui-styling: fired
+    nano-banana-2: fired
+  images:
+    hero: tier-1
+    trex-express: tier-1
+    pterodactyl-air: tier-1
+    brachiosaurus-freight: tier-1
+    triceratops-ground: tier-1
+    team: tier-1
+    stats-office: tier-1
+    blog-header: tier-1
+    logo: tier-1
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dino Express — Delivering Since the Cretaceous</title>
+<meta name="description" content="65 million years of combined logistics experience. Prehistoric reliability. Modern accountability. Your package. Our purpose.">
+<meta property="og:title" content="Dino Express — Delivering Since the Cretaceous">
+<meta property="og:description" content="Zero recorded extinctions on our watch. Your package. Our purpose.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://cloud.inference.sh/app/files/t/3s376xyz/ls7tr3qq.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dino Express — Delivering Since the Cretaceous">
+<meta name="twitter:description" content="Your package. Our purpose.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DeliveryService",
+  "name": "Dino Express",
+  "description": "65 million years of combined logistics experience.",
+  "slogan": "Delivering since the Cretaceous.",
+  "serviceType": "Parcel Delivery",
+  "areaServed": "Worldwide"
+}
+</script>
+<style>
+/* ═══════════════════════════════════════════════════
+   DESIGN TOKENS — THREE-LAYER ARCHITECTURE
+   ═══════════════════════════════════════════════════ */
+:root {
+  /* Primitive */
+  --prim-bg-black:    #0A0A0A;
+  --prim-bg-surface:  #141414;
+  --prim-bg-raised:   #1E1C18;
+  --prim-bg-card:     #1A1815;
+  --prim-charcoal:    #0F0E0C;
+  --prim-amber-500:   #F59E0B;
+  --prim-amber-600:   #D97706;
+  --prim-amber-700:   #B45309;
+  --prim-fossil:      #F5F0E8;
+  --prim-stone-400:   #A8A29E;
+  --prim-stone-600:   #57534E;
+  --prim-stone-800:   #292524;
+  --prim-red-500:     #EF4444;
+
+  /* Semantic */
+  --color-bg:             var(--prim-bg-black);
+  --color-surface:        var(--prim-bg-surface);
+  --color-surface-raised: var(--prim-bg-raised);
+  --color-card:           var(--prim-bg-card);
+  --color-accent:         var(--prim-amber-500);
+  --color-accent-hover:   var(--prim-amber-600);
+  --color-accent-deep:    var(--prim-amber-700);
+  --color-accent-fire:    var(--prim-red-500);
+  --color-text:           var(--prim-fossil);
+  --color-text-muted:     var(--prim-stone-400);
+  --color-border:         var(--prim-stone-800);
+  --color-border-subtle:  rgba(245,240,232,0.06);
+
+  --font-display: 'Bebas Neue', 'Impact', sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+
+  --motion-fast: 150ms ease-out;
+  --motion-base: 300ms ease-out;
+  --motion-slow: 500ms ease-in-out;
+
+  /* Component */
+  --btn-bg:       var(--color-accent);
+  --btn-text:     var(--prim-bg-black);
+  --btn-hover:    var(--color-accent-hover);
+  --card-bg:      var(--color-card);
+  --card-radius:  0px;
+  --nav-height:   68px;
+  --section-py:   clamp(80px, 10vw, 140px);
+  --container:    1280px;
+  --hero-title:   clamp(4.5rem, 11vw, 10rem);
+}
+
+/* ═══════════════════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 64px);
+}
+
+/* ═══════════════════════════════════════════════════
+   SCROLLBAR
+   ═══════════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-border); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-accent); }
+
+/* ═══════════════════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════════════════ */
+#nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-height);
+  z-index: 1000;
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border-subtle);
+  transition: border-color var(--motion-base);
+}
+.nav-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.nav-logo img {
+  height: 36px;
+  width: 36px;
+  object-fit: contain;
+  border-radius: 2px;
+}
+.nav-logo-text {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+  color: var(--color-text);
+  line-height: 1;
+}
+.nav-logo-text span { color: var(--color-accent); }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  transition: color var(--motion-fast);
+}
+.nav-links a:hover { color: var(--color-text); }
+.nav-cta {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 24px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  transition: background var(--motion-fast);
+  flex-shrink: 0;
+}
+.nav-cta:hover { background: var(--btn-hover); }
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+}
+.nav-hamburger span {
+  width: 22px; height: 2px;
+  background: var(--color-text);
+  transition: var(--motion-fast);
+}
+
+/* ═══════════════════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════════════════ */
+#hero {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding-top: var(--nav-height);
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-bg img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  transform: scale(1.08);
+  will-change: transform;
+}
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10,10,10,0.35) 0%,
+    rgba(10,10,10,0.2) 30%,
+    rgba(10,10,10,0.7) 70%,
+    rgba(10,10,10,1) 100%
+  );
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: clamp(48px, 8vw, 100px) 0;
+  max-width: 900px;
+}
+.hero-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 16px;
+  opacity: 0;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: var(--hero-title);
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  color: var(--color-text);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateY(40px);
+}
+.hero-title em {
+  font-style: normal;
+  color: var(--color-accent);
+  display: block;
+}
+.hero-sub {
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  font-weight: 400;
+  color: var(--color-text-muted);
+  max-width: 480px;
+  margin-bottom: 40px;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.btn-primary {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 16px 36px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  transition: background var(--motion-fast), transform var(--motion-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary:hover { background: var(--btn-hover); transform: translateY(-1px); }
+.btn-outline {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 15px 36px;
+  border: 1px solid rgba(245,240,232,0.3);
+  color: var(--color-text);
+  transition: border-color var(--motion-fast), color var(--motion-fast), transform var(--motion-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-outline:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  transform: translateY(-1px);
+}
+.hero-ticker {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  z-index: 2;
+  background: var(--color-accent);
+  overflow: hidden;
+  height: 38px;
+  display: flex;
+  align-items: center;
+}
+.hero-ticker-track {
+  display: flex;
+  gap: 0;
+  animation: ticker 30s linear infinite;
+  white-space: nowrap;
+}
+.hero-ticker-track span {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: var(--prim-bg-black);
+  padding: 0 32px;
+  text-transform: uppercase;
+}
+.hero-ticker-track span::after {
+  content: '◆';
+  margin-left: 32px;
+  opacity: 0.4;
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ═══════════════════════════════════════════════════
+   SECTION HEADERS
+   ═══════════════════════════════════════════════════ */
+.section-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5.5vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  margin-bottom: 20px;
+}
+.section-desc {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  max-width: 520px;
+  line-height: 1.65;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* ═══════════════════════════════════════════════════
+   TRACK PACKAGE
+   ═══════════════════════════════════════════════════ */
+#track {
+  background: var(--color-surface);
+  padding: var(--section-py) 0;
+  border-top: 1px solid var(--color-border-subtle);
+}
+.track-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(48px, 6vw, 96px);
+  align-items: center;
+}
+.track-form-wrap {
+  margin-top: 36px;
+}
+.track-input-group {
+  display: flex;
+  gap: 0;
+}
+.track-input {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  padding: 16px 20px;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-right: none;
+  color: var(--color-text);
+  outline: none;
+  transition: border-color var(--motion-fast);
+  letter-spacing: 0.03em;
+}
+.track-input::placeholder { color: var(--color-text-muted); }
+.track-input:focus { border-color: var(--color-accent); }
+.track-btn {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 16px 28px;
+  background: var(--color-accent);
+  color: var(--prim-bg-black);
+  transition: background var(--motion-fast);
+  white-space: nowrap;
+}
+.track-btn:hover { background: var(--btn-hover); }
+.track-status-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--color-border);
+  margin-top: 1px;
+}
+.track-status-card {
+  background: var(--color-surface-raised);
+  padding: 20px;
+}
+.track-status-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
+}
+.track-status-value {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+}
+.track-status-value.active { color: var(--color-accent); }
+.track-visual {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+}
+.track-visual img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: brightness(0.7) saturate(0.8);
+  transition: filter var(--motion-slow);
+}
+.track-visual:hover img { filter: brightness(0.85) saturate(1); }
+.track-visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(245,158,11,0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+.track-visual-badge {
+  position: absolute;
+  bottom: 20px; left: 20px;
+  background: var(--color-accent);
+  color: var(--prim-bg-black);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+  padding: 8px 16px;
+  line-height: 1;
+}
+
+/* ═══════════════════════════════════════════════════
+   HQ BANNER
+   ═══════════════════════════════════════════════════ */
+#hq-banner {
+  padding: clamp(80px, 10vw, 140px) 0;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+#hq-banner::before {
+  content: 'HQ';
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: clamp(12rem, 30vw, 28rem);
+  line-height: 1;
+  color: rgba(245,240,232,0.025);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+.hq-banner-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 16px;
+}
+.hq-banner-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 8rem);
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  margin-bottom: 28px;
+}
+.hq-banner-sub {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  max-width: 440px;
+  margin: 0 auto 40px;
+  line-height: 1.65;
+}
+.btn-hq {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 20px 56px;
+  background: var(--color-accent);
+  color: var(--prim-bg-black);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transition: background var(--motion-fast), transform var(--motion-fast);
+}
+.btn-hq:hover { background: var(--color-accent-hover); transform: translateY(-2px); }
+
+/* ═══════════════════════════════════════════════════
+   SERVICES — rewritten from scratch
+   ═══════════════════════════════════════════════════ */
+#services {
+  padding: var(--section-py) 0;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border-subtle);
+}
+.svc-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: end;
+  margin-bottom: clamp(48px, 6vw, 72px);
+}
+.svc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.svc-card {
+  background: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.07);
+  transition: border-color var(--motion-base), transform var(--motion-base);
+}
+.svc-card:hover {
+  border-color: rgba(232, 98, 10, 0.4);
+  transform: translateY(-3px);
+}
+.svc-card__thumb {
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  flex-shrink: 0;
+  user-select: none;
+}
+.svc-card__body {
+  padding: 28px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.svc-card__tier {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #E8620A;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.svc-card__tier::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #E8620A;
+  flex-shrink: 0;
+}
+.svc-card__name {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 0.06em;
+  color: #F5F0E8;
+  line-height: 1;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+.svc-card__desc {
+  font-size: 0.83rem;
+  color: #A8A29E;
+  line-height: 1.65;
+  margin-bottom: 24px;
+  flex: 1;
+}
+.svc-card__price {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #F5F0E8;
+  opacity: 0.45;
+  margin-bottom: 20px;
+}
+.svc-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #E8620A;
+  text-decoration: none;
+  transition: gap var(--motion-fast), color var(--motion-fast);
+  margin-top: auto;
+}
+.svc-card__cta:hover { gap: 12px; color: #ff7a2e; }
+.svc-card__cta svg { flex-shrink: 0; }
+
+/* ═══════════════════════════════════════════════════
+   TEAM
+   ═══════════════════════════════════════════════════ */
+#team {
+  padding: var(--section-py) 0;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border-subtle);
+}
+.team-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(48px, 6vw, 96px);
+  align-items: center;
+}
+.team-photo-wrap {
+  position: relative;
+}
+.team-photo {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  filter: brightness(0.75) saturate(0.75);
+}
+.team-photo-frame {
+  position: absolute;
+  top: -16px; left: -16px; right: 16px; bottom: 16px;
+  border: 1px solid var(--color-border);
+  pointer-events: none;
+  z-index: -1;
+}
+.team-members {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--color-border);
+}
+.team-member {
+  background: var(--color-card);
+  padding: 20px;
+}
+.team-member-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.team-member-role {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.team-member-species {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* ═══════════════════════════════════════════════════
+   STATS
+   ═══════════════════════════════════════════════════ */
+#stats {
+  position: relative;
+  padding: var(--section-py) 0;
+  overflow: hidden;
+  border-top: 1px solid var(--color-border-subtle);
+}
+.stats-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.stats-bg img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: brightness(0.15) saturate(0.4);
+}
+.stats-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.6) 100%);
+}
+.stats-content {
+  position: relative;
+  z-index: 1;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(245,240,232,0.08);
+  margin-top: 48px;
+}
+.stat-item {
+  background: rgba(10,10,10,0.5);
+  padding: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 36px);
+  backdrop-filter: blur(4px);
+  border-bottom: 3px solid transparent;
+  transition: border-color var(--motion-base);
+}
+.stat-item:hover { border-bottom-color: var(--color-accent); }
+.stat-number {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  letter-spacing: 0.02em;
+  color: var(--color-accent);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-number .suffix { font-size: 0.6em; vertical-align: super; }
+.stat-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+.stat-note {
+  font-size: 0.65rem;
+  color: var(--prim-stone-600);
+  margin-top: 6px;
+  font-style: italic;
+}
+
+/* ═══════════════════════════════════════════════════
+   BLOG
+   ═══════════════════════════════════════════════════ */
+#blog {
+  padding: var(--section-py) 0;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border-subtle);
+}
+.blog-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: clamp(40px, 5vw, 64px);
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.blog-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 1px;
+  background: var(--color-border);
+}
+.blog-card {
+  background: var(--color-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.blog-card-img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  filter: brightness(0.7) saturate(0.7);
+  transition: filter var(--motion-slow), transform var(--motion-slow);
+}
+.blog-card:hover .blog-card-img {
+  filter: brightness(0.85) saturate(0.9);
+  transform: scale(1.03);
+}
+.blog-card-img-wrap { overflow: hidden; }
+.blog-card-body {
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.blog-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.blog-card-cat {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.blog-card-date {
+  font-size: 0.68rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.05em;
+}
+.blog-card-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+  color: var(--color-text);
+  text-transform: uppercase;
+  flex: 1;
+  margin-bottom: 16px;
+}
+.blog-card-excerpt {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.blog-read-more {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap var(--motion-fast);
+}
+.blog-read-more:hover { gap: 10px; }
+.blog-card.featured .blog-card-title { font-size: 1.9rem; }
+
+/* ═══════════════════════════════════════════════════
+   TESTIMONIALS
+   ═══════════════════════════════════════════════════ */
+#testimonials {
+  padding: var(--section-py) 0;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border-subtle);
+}
+.testimonials-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(48px, 6vw, 96px);
+  align-items: start;
+}
+.testimonials-header { padding-top: 8px; }
+.testimonials-carousel {
+  position: relative;
+}
+.testimonial-slides {
+  overflow: hidden;
+}
+.testimonial-slide {
+  display: none;
+}
+.testimonial-slide.active {
+  display: block;
+  animation: fadeIn 0.4s ease;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.testimonial-quote {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.7;
+  color: var(--color-text);
+  margin-bottom: 28px;
+  position: relative;
+  padding-left: 24px;
+  border-left: 3px solid var(--color-accent);
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.testimonial-avatar {
+  width: 52px; height: 52px;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--color-accent);
+  letter-spacing: 0.05em;
+}
+.testimonial-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+.testimonial-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+.testimonial-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+.t-dot {
+  width: 8px; height: 2px;
+  background: var(--color-border);
+  cursor: pointer;
+  transition: all var(--motion-fast);
+}
+.t-dot.active {
+  width: 28px;
+  background: var(--color-accent);
+}
+.t-prev, .t-next {
+  width: 40px; height: 40px;
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  transition: all var(--motion-fast);
+  margin-left: auto;
+}
+.t-prev:first-of-type { margin-left: 0; }
+.t-prev:hover, .t-next:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* ═══════════════════════════════════════════════════
+   FAQ
+   ═══════════════════════════════════════════════════ */
+#faq {
+  padding: var(--section-py) 0;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border-subtle);
+}
+.faq-layout {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(48px, 6vw, 96px);
+  align-items: start;
+}
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--color-border);
+}
+.faq-item {
+  background: var(--color-card);
+}
+.faq-question {
+  width: 100%;
+  text-align: left;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  transition: background var(--motion-fast);
+}
+.faq-question:hover { background: var(--prim-bg-raised); }
+.faq-question.open { background: var(--prim-bg-raised); }
+.faq-question-text {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  line-height: 1.2;
+}
+.faq-icon {
+  width: 20px; height: 20px;
+  flex-shrink: 0;
+  color: var(--color-accent);
+  transition: transform var(--motion-fast);
+}
+.faq-question.open .faq-icon { transform: rotate(45deg); }
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.35s ease;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  padding: 0 24px;
+}
+.faq-answer.open {
+  max-height: 300px;
+  padding: 0 24px 22px;
+}
+
+/* ═══════════════════════════════════════════════════
+   CONTACT / FOOTER
+   ═══════════════════════════════════════════════════ */
+#contact {
+  padding: var(--section-py) 0 0;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border-subtle);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(48px, 6vw, 96px);
+  align-items: start;
+  padding-bottom: var(--section-py);
+}
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--color-border);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--color-border);
+}
+.form-field {
+  background: var(--color-card);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.form-field.full { grid-column: 1 / -1; }
+.form-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.form-input, .form-textarea, .form-select {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--color-text);
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+  padding: 0;
+}
+.form-textarea { resize: vertical; min-height: 80px; }
+.form-select { cursor: pointer; }
+.form-select option { background: var(--color-surface); }
+.form-submit {
+  background: var(--color-card);
+  padding: 0;
+  display: flex;
+}
+.form-submit .btn-primary {
+  width: 100%;
+  justify-content: center;
+  padding: 20px;
+  font-size: 0.82rem;
+}
+.contact-info h3 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  margin-bottom: 16px;
+}
+.contact-info p {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--color-border);
+}
+.contact-detail-item {
+  background: var(--color-card);
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.contact-detail-icon {
+  width: 36px; height: 36px;
+  background: var(--color-surface-raised);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-accent);
+}
+.contact-detail-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 2px;
+}
+.contact-detail-value {
+  font-size: 0.88rem;
+  color: var(--color-text);
+}
+
+/* footer */
+footer {
+  background: var(--prim-charcoal);
+  border-top: 1px solid var(--color-border-subtle);
+  padding: 40px 0 28px;
+}
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: clamp(32px, 4vw, 64px);
+  margin-bottom: 40px;
+}
+.footer-brand-tagline {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin-top: 12px;
+  max-width: 240px;
+}
+.footer-col-title {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  margin-bottom: 16px;
+}
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer-links a {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  transition: color var(--motion-fast);
+  letter-spacing: 0.02em;
+}
+.footer-links a:hover { color: var(--color-accent); }
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border-subtle);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.footer-legal {
+  font-size: 0.72rem;
+  color: var(--prim-stone-600);
+  letter-spacing: 0.04em;
+}
+.footer-compliance {
+  font-size: 0.68rem;
+  color: var(--prim-stone-600);
+  font-style: italic;
+}
+
+/* ═══════════════════════════════════════════════════
+   DIVIDER / UTILITY
+   ═══════════════════════════════════════════════════ */
+.amber-rule {
+  width: 48px; height: 3px;
+  background: var(--color-accent);
+  margin: 20px 0;
+}
+.section-number {
+  font-family: var(--font-display);
+  font-size: 8rem;
+  line-height: 1;
+  color: rgba(245,240,232,0.04);
+  letter-spacing: -0.02em;
+  pointer-events: none;
+  user-select: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+/* ═══════════════════════════════════════════════════
+   LOADING SCREEN
+   ═══════════════════════════════════════════════════ */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+.loader-logo {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  letter-spacing: 0.1em;
+  color: var(--color-text);
+  text-transform: uppercase;
+}
+.loader-logo span { color: var(--color-accent); }
+.loader-bar-wrap {
+  width: 200px; height: 2px;
+  background: var(--color-border);
+}
+.loader-bar {
+  height: 100%;
+  background: var(--color-accent);
+  width: 0;
+  transition: width 0.8s ease;
+}
+.loader-text {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .svc-grid { grid-template-columns: repeat(2, 1fr); }
+  .svc-grid .svc-card:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: 480px; margin: 0 auto; width: 100%; }
+  .blog-grid { grid-template-columns: 1fr 1fr; }
+  .blog-card:first-child { grid-column: 1 / -1; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .track-grid { grid-template-columns: 1fr; }
+  .track-visual { display: none; }
+  .svc-header { grid-template-columns: 1fr; }
+  .team-layout { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .testimonials-layout { grid-template-columns: 1fr; }
+  .faq-layout { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .blog-grid { grid-template-columns: 1fr; }
+  .svc-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .hq-canvas-wrap { aspect-ratio: 4/3; }
+}
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .team-members { grid-template-columns: 1fr; }
+  .track-status-cards { grid-template-columns: 1fr; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .hero-ticker-track { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo"><span>DINO</span> EXPRESS</div>
+  <div class="loader-bar-wrap"><div class="loader-bar" id="loader-bar"></div></div>
+  <div class="loader-text">Initializing Logistics Protocol</div>
+</div>
+
+<!-- NAV -->
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <div class="container nav-inner">
+    <a href="#hero" class="nav-logo" aria-label="Dino Express home">
+      <img src="https://cloud.inference.sh/app/files/t/3s376xyz/bhm92rpk.png" alt="Dino Express logo" width="36" height="36">
+      <span class="nav-logo-text"><span>DINO</span> EXPRESS</span>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="#track">Track</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#team">Our Team</a></li>
+      <li><a href="#blog">Insights</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Request Quote</a>
+    <button class="nav-hamburger" aria-label="Toggle menu" aria-expanded="false" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ════════════════════════════
+     HERO
+════════════════════════════ -->
+<section id="hero" aria-labelledby="hero-title">
+  <div class="hero-bg">
+    <img
+      src="https://cloud.inference.sh/app/files/t/3s376xyz/ls7tr3qq.png"
+      alt="T-Rex delivery professional in corporate attire"
+      id="hero-img"
+      fetchpriority="high"
+    >
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <p class="hero-eyebrow" aria-hidden="true">Est. Cretaceous Period · Global Logistics</p>
+      <h1 class="hero-title" id="hero-title">
+        Delivering<em>Since the<br>Cretaceous</em>
+      </h1>
+      <p class="hero-sub">65 million years of combined logistics experience applied to your parcel. Prehistoric reliability. Modern accountability.</p>
+      <div class="hero-actions">
+        <a href="#track" class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Track Shipment
+        </a>
+        <a href="#services" class="btn-outline">View Services</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-ticker" aria-hidden="true">
+    <div class="hero-ticker-track" id="ticker-track">
+      <span>Zero Recorded Extinctions On Our Watch</span>
+      <span>847 Packages Delivered Today</span>
+      <span>99.7% On-Time Delivery Rate</span>
+      <span>65 Million Years Combined Experience</span>
+      <span>Compliant With All Post-Cretaceous Regulations</span>
+      <span>Zero Recorded Extinctions On Our Watch</span>
+      <span>847 Packages Delivered Today</span>
+      <span>99.7% On-Time Delivery Rate</span>
+      <span>65 Million Years Combined Experience</span>
+      <span>Compliant With All Post-Cretaceous Regulations</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     TRACK PACKAGE
+════════════════════════════ -->
+<section id="track" aria-labelledby="track-title">
+  <div class="container">
+    <div class="track-grid">
+      <div>
+        <p class="section-label reveal">Shipment Monitoring</p>
+        <h2 class="section-title reveal" id="track-title">Track<br>Your Package</h2>
+        <p class="section-desc reveal">Enter your tracking reference to receive a real-time status update on your consignment. Our certified tracking professionals monitor every parcel at all times.</p>
+        <div class="track-form-wrap reveal">
+          <div class="track-input-group">
+            <input
+              type="text"
+              class="track-input"
+              id="track-input"
+              placeholder="e.g. DX-6600042-CRET"
+              aria-label="Tracking number"
+              maxlength="32"
+            >
+            <button class="track-btn" onclick="handleTrack()" aria-label="Track shipment">Track</button>
+          </div>
+          <div class="track-status-cards" id="track-status" style="display:none">
+            <div class="track-status-card">
+              <div class="track-status-label">Status</div>
+              <div class="track-status-value active" id="ts-status">In Transit</div>
+            </div>
+            <div class="track-status-card">
+              <div class="track-status-label">Location</div>
+              <div class="track-status-value" id="ts-location">Gondwana Hub</div>
+            </div>
+            <div class="track-status-card">
+              <div class="track-status-label">ETA</div>
+              <div class="track-status-value" id="ts-eta">Tomorrow, 09:00</div>
+            </div>
+            <div class="track-status-card">
+              <div class="track-status-label">Handler</div>
+              <div class="track-status-value" id="ts-handler">Rex B. Thunderfoot</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="track-visual reveal">
+        <img src="https://cloud.inference.sh/app/files/t/3s376xyz/vl315oes.png" alt="T-Rex express delivery in action" loading="lazy">
+        <div class="track-visual-overlay"></div>
+        <div class="track-visual-badge">T-REX<br>EXPRESS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     HQ BANNER
+════════════════════════════ -->
+<section id="hq-banner" aria-labelledby="hq-banner-title">
+  <div class="container" style="position:relative;z-index:1">
+    <p class="hq-banner-label reveal">Virtual Tour</p>
+    <h2 class="hq-banner-title reveal" id="hq-banner-title">Explore Our<br>Headquarters</h2>
+    <p class="hq-banner-sub reveal">Our state-of-the-art operations center. 847 certified professionals. One inexplicable hole in the ceiling. Now open for tours.</p>
+    <a href="hq.html" class="btn-hq reveal" aria-label="Enter Dino Express headquarters virtual tour">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+      Enter HQ
+    </a>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     SERVICES
+════════════════════════════ -->
+<section id="services" aria-labelledby="services-title">
+  <div class="container">
+
+    <div class="svc-header">
+      <div>
+        <p class="section-label reveal">Logistics Portfolio</p>
+        <h2 class="section-title reveal" id="services-title">Our Service<br>Tiers</h2>
+      </div>
+      <p class="section-desc reveal">Each service tier has been refined over millions of years of evolutionary logistics. All offerings are fully compliant with post-Cretaceous shipping regulations.</p>
+    </div>
+
+    <div class="svc-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+
+      <!-- CARD 1 — T-REX EXPRESS -->
+      <article class="svc-card">
+        <div class="svc-card__thumb" style="background:linear-gradient(135deg,#1a1a1a,#2a1500)">🦖</div>
+        <div class="svc-card__body">
+          <p class="svc-card__tier">Tier 1 — Same Day</p>
+          <h3 class="svc-card__name">T-Rex Express</h3>
+          <p class="svc-card__desc">Leveraging the T-Rex's natural velocity and zero-tolerance delivery protocol. Your package arrives today. This is not negotiable.</p>
+          <p class="svc-card__price">Starting at $14.99</p>
+          <a href="#contact" class="svc-card__cta" aria-label="Book T-Rex Express">
+            Book Now
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- CARD 2 — EXPEDITED CLAW -->
+      <article class="svc-card">
+        <div class="svc-card__thumb" style="background:linear-gradient(135deg,#1a1a1a,#001a0a)">🦕</div>
+        <div class="svc-card__body">
+          <p class="svc-card__tier">Tier 2 — Next Day</p>
+          <h3 class="svc-card__name">Expedited Claw</h3>
+          <p class="svc-card__desc">Next-business-day delivery, raptor relay team, minimal incident reports.</p>
+          <p class="svc-card__price">Starting at $24.99</p>
+          <a href="#contact" class="svc-card__cta" aria-label="Book Expedited Claw">
+            Book Now
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- CARD 3 — PTERODACTYL AIR -->
+      <article class="svc-card">
+        <div class="svc-card__thumb" style="background:linear-gradient(135deg,#1a1a1a,#001520)">🦅</div>
+        <div class="svc-card__body">
+          <p class="svc-card__tier">Tier 3 — Air Delivery</p>
+          <h3 class="svc-card__name">Pterodactyl Air</h3>
+          <p class="svc-card__desc">Aerial delivery via certified pterodactyl. Altitude may vary. Breakage insurance recommended.</p>
+          <p class="svc-card__price">Starting at $49.99</p>
+          <a href="#contact" class="svc-card__cta" aria-label="Book Pterodactyl Air">
+            Book Now
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div><!-- /.svc-grid -->
+  </div><!-- /.container -->
+</section>
+
+<!-- ════════════════════════════
+     TEAM
+════════════════════════════ -->
+<section id="team" aria-labelledby="team-title">
+  <div class="container">
+    <div class="team-layout">
+      <div class="team-photo-wrap reveal">
+        <img
+          src="https://cloud.inference.sh/app/files/t/3s376xyz/0g2728xc.png"
+          alt="Professional team of dinosaurs in business attire at Dino Express headquarters"
+          class="team-photo"
+          loading="lazy"
+          width="640" height="480"
+        >
+        <div class="team-photo-frame" aria-hidden="true"></div>
+      </div>
+      <div>
+        <p class="section-label reveal">Human Resources Division</p>
+        <h2 class="section-title reveal" id="team-title">Our Certified<br>Professionals</h2>
+        <div class="amber-rule reveal"></div>
+        <p class="section-desc reveal">Each member of our delivery team has undergone a minimum of 12,000 years of specialized logistics training. Our zero-attrition record is unmatched in the industry.</p>
+        <div class="team-members reveal">
+          <div class="team-member">
+            <div class="team-member-name">Rex B. Thunderfoot</div>
+            <div class="team-member-role">Chief Delivery Officer</div>
+            <div class="team-member-species">Tyrannosaurus Rex · 28 yrs tenure</div>
+          </div>
+          <div class="team-member">
+            <div class="team-member-name">P. Wingsworth III</div>
+            <div class="team-member-role">Director of Aerial Ops</div>
+            <div class="team-member-species">Pterodactylus · 22 yrs tenure</div>
+          </div>
+          <div class="team-member">
+            <div class="team-member-name">Brachio H. Longsworth</div>
+            <div class="team-member-role">VP, Heavy Freight</div>
+            <div class="team-member-species">Brachiosaurus · 41 yrs tenure</div>
+          </div>
+          <div class="team-member">
+            <div class="team-member-name">Cera Triceramore</div>
+            <div class="team-member-role">Head of Ground Logistics</div>
+            <div class="team-member-species">Triceratops · 19 yrs tenure</div>
+          </div>
+          <div class="team-member">
+            <div class="team-member-name">V. Swiftclaw, Esq.</div>
+            <div class="team-member-role">General Counsel</div>
+            <div class="team-member-species">Velociraptor · 16 yrs tenure</div>
+          </div>
+          <div class="team-member">
+            <div class="team-member-name">Ankylo D. Armbruster</div>
+            <div class="team-member-role">Head of Security</div>
+            <div class="team-member-species">Ankylosaurus · 33 yrs tenure</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     STATS
+════════════════════════════ -->
+<section id="stats" aria-labelledby="stats-title">
+  <div class="stats-bg">
+    <img src="https://cloud.inference.sh/app/files/t/3s376xyz/8pflfhjq.png" alt="" role="presentation" loading="lazy" width="1280" height="720">
+  </div>
+  <div class="container stats-content">
+    <p class="section-label reveal">By The Numbers</p>
+    <h2 class="section-title reveal" id="stats-title">Operational<br>Excellence</h2>
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-number"><span class="counter" data-target="65">0</span><span class="suffix">M</span></div>
+        <div class="stat-label">Years Combined Experience</div>
+        <div class="stat-note">Across all certified professionals</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-number"><span class="counter" data-target="847">0</span></div>
+        <div class="stat-label">Packages Delivered Today</div>
+        <div class="stat-note">Updated at end of business day</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-number"><span class="counter" data-target="99">0</span><span class="suffix">.7%</span></div>
+        <div class="stat-label">On-Time Delivery Rate</div>
+        <div class="stat-note">12-month rolling average</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-number"><span class="counter" data-target="0">0</span></div>
+        <div class="stat-label">Recorded Extinctions</div>
+        <div class="stat-note">On our watch. Certified.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     BLOG
+════════════════════════════ -->
+<section id="blog" aria-labelledby="blog-title">
+  <div class="container">
+    <div class="blog-header">
+      <div>
+        <p class="section-label reveal">Prehistoric Business Insights</p>
+        <h2 class="section-title reveal" id="blog-title">From The<br>Executive Desk</h2>
+      </div>
+      <a href="#contact" class="btn-outline reveal" style="white-space:nowrap">View All Insights</a>
+    </div>
+    <div class="blog-grid">
+
+      <article class="blog-card featured reveal">
+        <div class="blog-card-img-wrap">
+          <img src="https://cloud.inference.sh/app/files/t/3s376xyz/ndzjckee.png" alt="T-Rex CEO working at executive desk" class="blog-card-img" loading="lazy" width="800" height="450">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-cat">Leadership</span>
+            <span class="blog-card-date">Apr 26, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Why 65 Million Years in Business Is Not a Liability — It Is a Differentiator</h3>
+          <p class="blog-card-excerpt">Our tenure is frequently cited by competitors as an indicator of inflexibility. We respectfully disagree. A geological epoch of operational continuity represents institutional knowledge that no startup can replicate.</p>
+          <a href="#blog" class="blog-read-more" aria-label="Read full article">
+            Read Full Brief
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="blog-card reveal">
+        <div class="blog-card-img-wrap">
+          <img src="https://cloud.inference.sh/app/files/t/3s376xyz/w4rbjvwt.png" alt="Pterodactyl air delivery night operations" class="blog-card-img" loading="lazy" width="400" height="225">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-cat">Operations</span>
+            <span class="blog-card-date">Apr 18, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Atmospheric Variance Protocols for the Q2 Storm Season</h3>
+          <p class="blog-card-excerpt">Our Pterodactyl Air division has updated its inclement weather policy for compliance with revised Post-Cretaceous Aviation Standards.</p>
+          <a href="#blog" class="blog-read-more" aria-label="Read full article">
+            Read Full Brief
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="blog-card reveal">
+        <div class="blog-card-img-wrap">
+          <img src="https://cloud.inference.sh/app/files/t/3s376xyz/1tu0kok9.png" alt="Brachiosaurus freight operations" class="blog-card-img" loading="lazy" width="400" height="225">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-cat">Compliance</span>
+            <span class="blog-card-date">Mar 31, 2026</span>
+          </div>
+          <h3 class="blog-card-title">Navigating the New 47-Tonne Weight Regulation With Dignity</h3>
+          <p class="blog-card-excerpt">The updated freight classification framework presents operational adjustments that our Brachiosaurus team has already integrated into standing protocol.</p>
+          <a href="#blog" class="blog-read-more" aria-label="Read full article">
+            Read Full Brief
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     TESTIMONIALS
+════════════════════════════ -->
+<section id="testimonials" aria-labelledby="testimonials-title">
+  <div class="container">
+    <div class="testimonials-layout">
+      <div class="testimonials-header">
+        <p class="section-label reveal">Client Assessments</p>
+        <h2 class="section-title reveal" id="testimonials-title">What Our Clients<br>Have Filed</h2>
+        <div class="amber-rule reveal"></div>
+        <p class="section-desc reveal">The following statements were submitted voluntarily by clients who were not incentivized in any way and who remain, to the best of our knowledge, unextinct.</p>
+      </div>
+      <div class="testimonials-carousel reveal" aria-live="polite">
+        <div class="testimonial-slides" id="t-slides">
+
+          <div class="testimonial-slide active" role="group" aria-label="Testimonial 1 of 4">
+            <blockquote class="testimonial-quote">
+              "We shipped a critical consignment across three tectonic plates. It arrived four minutes early. No explanation was offered. None was required."
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">MR</div>
+              <div>
+                <div class="testimonial-name">Mammoth R. Woolsworth</div>
+                <div class="testimonial-title">COO — Ice Age Imports Ltd.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-slide" role="group" aria-label="Testimonial 2 of 4">
+            <blockquote class="testimonial-quote">
+              "I was sceptical that a company staffed exclusively by dinosaurs could handle our fragile amber collection. I was incorrect. Every piece arrived intact. I have since updated my operational risk assessment."
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">EF</div>
+              <div>
+                <div class="testimonial-name">Elena F. Fernsworth</div>
+                <div class="testimonial-title">Director — Pangaea Heritage Museum</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-slide" role="group" aria-label="Testimonial 3 of 4">
+            <blockquote class="testimonial-quote">
+              "The T-Rex Express service delivered a 240kg crate before I had finished my morning briefing. The handler did not smile. This inspired confidence."
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">DK</div>
+              <div>
+                <div class="testimonial-name">D. Krasshoff</div>
+                <div class="testimonial-title">Managing Director — Gondwana Industrial</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-slide" role="group" aria-label="Testimonial 4 of 4">
+            <blockquote class="testimonial-quote">
+              "We have used fourteen logistics providers in the last decade. Dino Express is the only one that has never, to our knowledge, caused an extinction event. We consider this a baseline requirement."
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">PT</div>
+              <div>
+                <div class="testimonial-name">P. Trilobite-Smythe</div>
+                <div class="testimonial-title">Procurement Lead — Cambrian Supply Co.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="testimonial-nav" aria-label="Testimonial navigation">
+          <button class="t-prev" onclick="tPrev()" aria-label="Previous testimonial">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </button>
+          <span class="t-dot active" onclick="goTo(0)" role="tab" aria-selected="true" aria-label="Testimonial 1" tabindex="0"></span>
+          <span class="t-dot" onclick="goTo(1)" role="tab" aria-selected="false" aria-label="Testimonial 2" tabindex="0"></span>
+          <span class="t-dot" onclick="goTo(2)" role="tab" aria-selected="false" aria-label="Testimonial 3" tabindex="0"></span>
+          <span class="t-dot" onclick="goTo(3)" role="tab" aria-selected="false" aria-label="Testimonial 4" tabindex="0"></span>
+          <button class="t-next" onclick="tNext()" aria-label="Next testimonial">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     FAQ
+════════════════════════════ -->
+<section id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="faq-layout">
+      <div>
+        <p class="section-label reveal">Frequently Queried</p>
+        <h2 class="section-title reveal" id="faq-title">Questions<br>Addressed</h2>
+        <div class="amber-rule reveal"></div>
+        <p class="section-desc reveal">The following inquiries have been submitted by clients on a recurring basis. We have addressed each one with appropriate institutional gravity.</p>
+      </div>
+      <div class="faq-list reveal" role="list">
+
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+            <span class="faq-question-text">Are your delivery staff actually dinosaurs?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="faq-answer" aria-hidden="true">Yes. All 847 members of our delivery workforce are certified non-avian dinosaurs. This is not a marketing claim. It is a verifiable fact that may be confirmed via our HR division upon submission of a formal inquiry. We do not employ birds, as this would be taxonomically complicated.
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+            <span class="faq-question-text">How do I file a delayed delivery complaint?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="faq-answer" aria-hidden="true">In the unlikely event of a delay — defined as any arrival outside the contracted delivery window — clients may submit Form DX-7 (Post-Cretaceous Delivery Variance Report) via our contact portal. Please note that delays attributed to active meteor showers, tectonic plate movement, or ice age conditions are classified under Force Majeure and are addressed in Appendix C of your service agreement.
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+            <span class="faq-question-text">What is your policy on fragile items?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="faq-answer" aria-hidden="true">Fragile consignments are assigned to our Triceratops Ground tier, where handlers complete an additional 400-year fragile-item certification. All T-Rex Express handlers have undergone extensive fine-motor training, with a current average grip-pressure calibration of 0.3 tonnes per square inch — well within safe parameters for most commercial packages.
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+            <span class="faq-question-text">Do you deliver internationally?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="faq-answer" aria-hidden="true">Dino Express operates across all major landmasses, including several that are no longer classified as independent continents. Our Pterodactyl Air division manages transoceanic routes, and our Brachiosaurus Freight teams are cleared for cross-border operations in all jurisdictions currently recognized by the International Bureau of Post-Cretaceous Standards.
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+            <span class="faq-question-text">What if my package is eaten?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="faq-answer" aria-hidden="true">In the event of an involuntary consumption incident — which occurs in fewer than 0.0003% of consignments — clients are entitled to full parcel replacement under our Mastication Liability Clause (MLC-4). Replacement is processed within 5 business days. The responsible handler is subject to mandatory dietary counselling.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     CONTACT / FOOTER
+════════════════════════════ -->
+<section id="contact" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <p class="section-label reveal">Initiate Contact</p>
+        <h2 class="section-title reveal" id="contact-title">Request a<br>Quote</h2>
+        <div class="amber-rule reveal"></div>
+        <div class="contact-form reveal" role="form" aria-label="Quote request form">
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label" for="f-name">Full Name <span aria-label="required">*</span></label>
+              <input class="form-input" id="f-name" type="text" placeholder="Your name" required autocomplete="name">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="f-org">Organisation</label>
+              <input class="form-input" id="f-org" type="text" placeholder="Company name" autocomplete="organization">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label" for="f-email">Email Address <span aria-label="required">*</span></label>
+              <input class="form-input" id="f-email" type="email" placeholder="you@example.com" required autocomplete="email">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="f-service">Service Required</label>
+              <select class="form-select form-input" id="f-service" aria-label="Select service">
+                <option value="">Select tier</option>
+                <option>T-Rex Express (Same Day)</option>
+                <option>Pterodactyl Air (Overnight)</option>
+                <option>Brachiosaurus Freight (Oversized)</option>
+                <option>Triceratops Ground (Standard)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field full">
+              <label class="form-label" for="f-msg">Consignment Details</label>
+              <textarea class="form-textarea form-input" id="f-msg" placeholder="Describe the parcel, destination, and any special handling requirements..." rows="4"></textarea>
+            </div>
+          </div>
+          <div class="form-submit">
+            <button class="btn-primary" type="submit" onclick="handleSubmit(event)">
+              Submit Inquiry
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="contact-info">
+          <h3>Contact Our Operations Centre</h3>
+          <p>All inquiries are processed by certified logistics professionals within one business day. For urgent consignments, please indicate this in your submission.</p>
+        </div>
+        <div class="contact-details">
+          <div class="contact-detail-item">
+            <div class="contact-detail-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Registered Address</div>
+              <div class="contact-detail-value">1 Cretaceous Boulevard, Gondwana District, Earth</div>
+            </div>
+          </div>
+          <div class="contact-detail-item">
+            <div class="contact-detail-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 9.9a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.9 16l.02.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Operations Hotline</div>
+              <div class="contact-detail-value">+1 (800) DINO-EXP</div>
+            </div>
+          </div>
+          <div class="contact-detail-item">
+            <div class="contact-detail-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Correspondence</div>
+              <div class="contact-detail-value">dispatch@dinoexpress.cret</div>
+            </div>
+          </div>
+          <div class="contact-detail-item">
+            <div class="contact-detail-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Operating Hours</div>
+              <div class="contact-detail-value">Mon–Fri 07:00–19:00 (Geological Standard Time)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="nav-logo">
+            <img src="https://cloud.inference.sh/app/files/t/3s376xyz/bhm92rpk.png" alt="" role="presentation" width="32" height="32">
+            <span class="nav-logo-text" style="font-size:1.2rem"><span>DINO</span> EXPRESS</span>
+          </div>
+          <p class="footer-brand-tagline">Your package. Our purpose. Since the Cretaceous.</p>
+        </div>
+        <div>
+          <p class="footer-col-title">Services</p>
+          <ul class="footer-links" role="list">
+            <li><a href="#services">T-Rex Express</a></li>
+            <li><a href="#services">Pterodactyl Air</a></li>
+            <li><a href="#services">Brachiosaurus Freight</a></li>
+            <li><a href="#services">Triceratops Ground</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Company</p>
+          <ul class="footer-links" role="list">
+            <li><a href="#team">Our Team</a></li>
+            <li><a href="#stats">By The Numbers</a></li>
+            <li><a href="#blog">Insights</a></li>
+            <li><a href="hq.html">Headquarters Tour</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Support</p>
+          <ul class="footer-links" role="list">
+            <li><a href="#track">Track Shipment</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#contact">Request Quote</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-legal">© 65,000,000 BCE – 2026 Dino Express Logistics Corporation. All territorial rights reserved.</span>
+        <span class="footer-compliance">Compliant with all post-Cretaceous shipping regulations. No dinosaurs were harmed in the operation of this enterprise.</span>
+      </div>
+    </div>
+  </footer>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════════ -->
+<script>
+/* ── LOADER ─────────────────────────────────────── */
+const loaderBar = document.getElementById('loader-bar');
+const loader    = document.getElementById('loader');
+let loadPct = 0;
+const loadInterval = setInterval(() => {
+  loadPct += Math.random() * 18;
+  if (loadPct > 100) loadPct = 100;
+  loaderBar.style.width = loadPct + '%';
+  if (loadPct >= 100) {
+    clearInterval(loadInterval);
+    setTimeout(() => {
+      gsap.to(loader, { opacity: 0, duration: 0.5, onComplete: () => { loader.style.display = 'none'; initAnimations(); } });
+    }, 300);
+  }
+}, 80);
+
+/* ── GSAP + SCROLLTRIGGER ────────────────────────── */
+function initAnimations() {
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Hero entrance */
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+  tl.to('.hero-eyebrow', { opacity: 1, duration: 0.5, delay: 0.1 })
+    .to('.hero-title',   { opacity: 1, y: 0, duration: 0.8 }, '-=0.2')
+    .to('.hero-sub',     { opacity: 1, y: 0, duration: 0.6 }, '-=0.5')
+    .to('.hero-actions', { opacity: 1, y: 0, duration: 0.5 }, '-=0.4');
+
+  /* Hero parallax */
+  gsap.to('#hero-img', {
+    yPercent: 18,
+    ease: 'none',
+    scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+  });
+
+  /* Section reveals */
+  document.querySelectorAll('.reveal').forEach(el => {
+    gsap.to(el, {
+      opacity: 1,
+      y: 0,
+      duration: 0.7,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 88%',
+        toggleActions: 'play none none none'
+      }
+    });
+  });
+
+  /* Stats counters */
+  document.querySelectorAll('.counter').forEach(el => {
+    const target = +el.dataset.target;
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 80%',
+      once: true,
+      onEnter: () => {
+        const obj = { val: 0 };
+        gsap.to(obj, {
+          val: target,
+          duration: 2,
+          ease: 'power2.out',
+          onUpdate: () => { el.textContent = Math.round(obj.val).toLocaleString(); }
+        });
+      }
+    });
+  });
+
+  /* Service cards stagger */
+  gsap.fromTo('.svc-card',
+    { opacity: 0, y: 40 },
+    { opacity: 1, y: 0, stagger: 0.12, duration: 0.6, ease: 'power2.out',
+      scrollTrigger: { trigger: '.svc-grid', start: 'top 80%', toggleActions: 'play none none none' }
+    }
+  );
+}
+
+/* ── FAQ ACCORDION ──────────────────────────────── */
+function toggleFaq(btn) {
+  const isOpen = btn.classList.contains('open');
+  document.querySelectorAll('.faq-question.open').forEach(b => {
+    b.classList.remove('open');
+    b.setAttribute('aria-expanded', 'false');
+    b.nextElementSibling.classList.remove('open');
+    b.nextElementSibling.setAttribute('aria-hidden', 'true');
+  });
+  if (!isOpen) {
+    btn.classList.add('open');
+    btn.setAttribute('aria-expanded', 'true');
+    btn.nextElementSibling.classList.add('open');
+    btn.nextElementSibling.setAttribute('aria-hidden', 'false');
+  }
+}
+
+/* ── TESTIMONIALS ───────────────────────────────── */
+let tCurrent = 0;
+const tSlides = document.querySelectorAll('.testimonial-slide');
+const tDots   = document.querySelectorAll('.t-dot');
+
+function goTo(n) {
+  tSlides[tCurrent].classList.remove('active');
+  tDots[tCurrent].classList.remove('active');
+  tDots[tCurrent].setAttribute('aria-selected', 'false');
+  tCurrent = (n + tSlides.length) % tSlides.length;
+  tSlides[tCurrent].classList.add('active');
+  tDots[tCurrent].classList.add('active');
+  tDots[tCurrent].setAttribute('aria-selected', 'true');
+}
+function tNext() { goTo(tCurrent + 1); }
+function tPrev() { goTo(tCurrent - 1); }
+
+/* Auto-advance every 8s */
+let tTimer = setInterval(tNext, 8000);
+document.querySelector('.testimonials-carousel').addEventListener('mouseenter', () => clearInterval(tTimer));
+document.querySelector('.testimonials-carousel').addEventListener('mouseleave', () => { tTimer = setInterval(tNext, 8000); });
+
+/* Keyboard nav for dots */
+tDots.forEach((dot, i) => {
+  dot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goTo(i); } });
+});
+
+/* ── PACKAGE TRACKER ────────────────────────────── */
+const trackStatuses = [
+  { status: 'In Transit', location: 'Gondwana Hub', eta: 'Tomorrow, 09:00', handler: 'Rex B. Thunderfoot' },
+  { status: 'Out for Delivery', location: 'Cretaceous Blvd Sector', eta: 'Today, 14:30', handler: 'V. Swiftclaw, Esq.' },
+  { status: 'Arrived at Depot', location: 'Triassic Logistics Centre', eta: 'Today, 17:00', handler: 'Cera Triceramore' },
+  { status: 'Delivered', location: 'Destination Confirmed', eta: 'Completed', handler: 'Ankylo D. Armbruster' },
+  { status: 'Processing', location: 'Pangaea Sorting Facility', eta: '2 Business Days', handler: 'Brachio H. Longsworth' }
+];
+
+function handleTrack() {
+  const input = document.getElementById('track-input').value.trim();
+  if (!input) return;
+  const card = document.getElementById('track-status');
+  card.style.display = 'grid';
+  const s = trackStatuses[Math.floor(Math.random() * trackStatuses.length)];
+  document.getElementById('ts-status').textContent   = s.status;
+  document.getElementById('ts-location').textContent = s.location;
+  document.getElementById('ts-eta').textContent      = s.eta;
+  document.getElementById('ts-handler').textContent  = s.handler;
+  const statusEl = document.getElementById('ts-status');
+  statusEl.className = 'track-status-value' + (s.status === 'Delivered' ? '' : ' active');
+}
+
+document.getElementById('track-input').addEventListener('keydown', e => { if (e.key === 'Enter') handleTrack(); });
+
+/* ── CONTACT FORM ───────────────────────────────── */
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target;
+  const orig = btn.innerHTML;
+  btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Inquiry Received';
+  btn.style.background = '#16a34a';
+  setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; }, 3000);
+}
+
+/* ── NAV HAMBURGER ──────────────────────────────── */
+document.getElementById('hamburger').addEventListener('click', function() {
+  const links = document.querySelector('.nav-links');
+  const isOpen = links.style.display === 'flex';
+  links.style.display = isOpen ? 'none' : 'flex';
+  links.style.flexDirection = 'column';
+  links.style.position = 'fixed';
+  links.style.top = 'var(--nav-height)';
+  links.style.left = '0'; links.style.right = '0';
+  links.style.background = 'rgba(10,10,10,0.97)';
+  links.style.padding = '20px 32px 32px';
+  links.style.gap = '20px';
+  links.style.zIndex = '999';
+  this.setAttribute('aria-expanded', String(!isOpen));
+});
+
+/* HQ Explorer lives in hq.html */
+if (false) (() => {
+  let scene, camera, renderer, animId;
+  let moveF = false, moveB = false, moveL = false, moveR = false;
+  let isLocked = false;
+  let pitchObject, yawObject;
+  const clock = { prev: 0 };
+  const SPEED = 6;
+
+  function build() {
+    const canvas = document.getElementById('hq-canvas');
+    const wrap   = canvas.parentElement;
+
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.setClearColor(0x0A0A08);
+
+    scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x0D0C0A, 0.035);
+
+    /* Camera rig */
+    yawObject   = new THREE.Object3D();
+    pitchObject = new THREE.Object3D();
+    camera = new THREE.PerspectiveCamera(70, wrap.clientWidth / wrap.clientHeight, 0.1, 200);
+    pitchObject.add(camera);
+    yawObject.add(pitchObject);
+    yawObject.position.set(0, 1.75, 10);
+    scene.add(yawObject);
+
+    /* Lights */
+    const ambient = new THREE.AmbientLight(0x1a1208, 0.8);
+    scene.add(ambient);
+
+    const sunLight = new THREE.DirectionalLight(0xF59E0B, 1.4);
+    sunLight.position.set(10, 20, 5);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(2048, 2048);
+    sunLight.shadow.camera.near = 0.1;
+    sunLight.shadow.camera.far = 80;
+    sunLight.shadow.camera.left = -30;
+    sunLight.shadow.camera.right = 30;
+    sunLight.shadow.camera.top = 20;
+    sunLight.shadow.camera.bottom = -20;
+    scene.add(sunLight);
+
+    [[-8,3,-5,0xD97706,8], [8,3,-5,0xF59E0B,6], [0,4,8,0xB45309,5]].forEach(([x,y,z,c,i]) => {
+      const pt = new THREE.PointLight(c, i, 20, 2);
+      pt.position.set(x, y, z);
+      scene.add(pt);
+    });
+
+    /* Floor */
+    const floorGeo = new THREE.PlaneGeometry(80, 80, 32, 32);
+    const floorMat = new THREE.MeshStandardMaterial({ color: 0x1A1610, roughness: 0.9, metalness: 0.1 });
+    const floor = new THREE.Mesh(floorGeo, floorMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    /* Ceiling */
+    const ceilGeo = new THREE.PlaneGeometry(80, 80);
+    const ceilMat = new THREE.MeshStandardMaterial({ color: 0x0E0D0B, roughness: 1 });
+    const ceil = new THREE.Mesh(ceilGeo, ceilMat);
+    ceil.rotation.x = Math.PI / 2;
+    ceil.position.y = 10;
+    scene.add(ceil);
+
+    /* Walls */
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0x141210, roughness: 0.95 });
+    [
+      { w: 80, h: 10, x: 0,   y: 5, z: -30, ry: 0 },
+      { w: 80, h: 10, x: 0,   y: 5, z:  30, ry: Math.PI },
+      { w: 60, h: 10, x: -30, y: 5, z: 0,   ry: Math.PI/2 },
+      { w: 60, h: 10, x:  30, y: 5, z: 0,   ry: -Math.PI/2 }
+    ].forEach(({ w, h, x, y, z, ry }) => {
+      const wg = new THREE.PlaneGeometry(w, h);
+      const wm = new THREE.Mesh(wg, wallMat);
+      wm.position.set(x, y, z);
+      wm.rotation.y = ry;
+      wm.receiveShadow = true;
+      scene.add(wm);
+    });
+
+    /* Desk helper */
+    function makeDesk(x, z) {
+      const g = new THREE.Group();
+
+      const topGeo = new THREE.BoxGeometry(2.4, 0.08, 1.0);
+      const topMat = new THREE.MeshStandardMaterial({ color: 0x2A241A, roughness: 0.7, metalness: 0.2 });
+      const top = new THREE.Mesh(topGeo, topMat);
+      top.position.y = 0.76;
+      top.castShadow = true;
+      top.receiveShadow = true;
+      g.add(top);
+
+      for (const [lx, lz] of [[-1.1,-0.4],[1.1,-0.4],[-1.1,0.4],[1.1,0.4]]) {
+        const legGeo = new THREE.BoxGeometry(0.06, 0.76, 0.06);
+        const legMat = new THREE.MeshStandardMaterial({ color: 0x57534E, roughness: 0.8, metalness: 0.4 });
+        const leg = new THREE.Mesh(legGeo, legMat);
+        leg.position.set(lx, 0.38, lz);
+        leg.castShadow = true;
+        g.add(leg);
+      }
+
+      /* Monitor */
+      const monGeo = new THREE.BoxGeometry(0.7, 0.5, 0.04);
+      const monMat = new THREE.MeshStandardMaterial({ color: 0x0A0A0A, roughness: 0.3, metalness: 0.6, emissive: 0xF59E0B, emissiveIntensity: 0.15 });
+      const mon = new THREE.Mesh(monGeo, monMat);
+      mon.position.set(0.5, 1.27, -0.2);
+      mon.castShadow = true;
+      g.add(mon);
+
+      /* Chair */
+      const chairGeo = new THREE.BoxGeometry(0.6, 0.08, 0.55);
+      const chairMat = new THREE.MeshStandardMaterial({ color: 0x1A1815, roughness: 0.9 });
+      const chair = new THREE.Mesh(chairGeo, chairMat);
+      chair.position.set(0, 0.48, 0.7);
+      chair.castShadow = true;
+      g.add(chair);
+
+      const backGeo = new THREE.BoxGeometry(0.6, 0.6, 0.06);
+      const back = new THREE.Mesh(backGeo, chairMat);
+      back.position.set(0, 0.82, 0.73);
+      back.castShadow = true;
+      g.add(back);
+
+      g.position.set(x, 0, z);
+      g.castShadow = true;
+      scene.add(g);
+    }
+
+    /* Desk layout */
+    const deskPos = [
+      [-4,0],[-4,-4],[-4,-8],
+      [4,0],[4,-4],[4,-8],
+      [-8,4],[0,4],[8,4]
+    ];
+    deskPos.forEach(([x,z]) => makeDesk(x, z));
+
+    /* Amber floor strips */
+    const stripGeo = new THREE.PlaneGeometry(0.06, 60);
+    const stripMat = new THREE.MeshStandardMaterial({ color: 0xF59E0B, emissive: 0xF59E0B, emissiveIntensity: 0.6, roughness: 0.3 });
+    for (const sx of [-6, 0, 6]) {
+      const strip = new THREE.Mesh(stripGeo, stripMat);
+      strip.rotation.x = -Math.PI / 2;
+      strip.position.set(sx, 0.002, -10);
+      scene.add(strip);
+    }
+
+    /* Support columns */
+    for (const [cx, cz] of [[-12,-12],[12,-12],[-12,12],[12,12]]) {
+      const colGeo = new THREE.BoxGeometry(0.8, 10, 0.8);
+      const colMat = new THREE.MeshStandardMaterial({ color: 0x1A1610, roughness: 0.8, metalness: 0.3 });
+      const col = new THREE.Mesh(colGeo, colMat);
+      col.position.set(cx, 5, cz);
+      col.castShadow = true;
+      scene.add(col);
+
+      const bandGeo = new THREE.BoxGeometry(0.9, 0.15, 0.9);
+      const bandMat = new THREE.MeshStandardMaterial({ color: 0xF59E0B, metalness: 0.6, roughness: 0.3 });
+      const band = new THREE.Mesh(bandGeo, bandMat);
+      band.position.set(cx, 0.15, cz);
+      scene.add(band);
+    }
+
+    /* Ceiling lights */
+    for (let row = -12; row <= 12; row += 6) {
+      for (let col = -12; col <= 12; col += 8) {
+        const lgGeo = new THREE.BoxGeometry(1.5, 0.05, 0.35);
+        const lgMat = new THREE.MeshStandardMaterial({ color: 0xF5F0E8, emissive: 0xF59E0B, emissiveIntensity: 1.2 });
+        const lg = new THREE.Mesh(lgGeo, lgMat);
+        lg.position.set(col, 9.92, row);
+        scene.add(lg);
+      }
+    }
+
+    /* Dino silhouette placeholder (simple boxy T-Rex shape) */
+    function makeDinoSilhouette(x, z) {
+      const g = new THREE.Group();
+      const mat = new THREE.MeshStandardMaterial({ color: 0x2A231A, roughness: 1 });
+
+      /* body */
+      const body = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.5, 0.4), mat);
+      body.position.y = 1.2;
+      g.add(body);
+      /* head */
+      const head = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.28, 0.28), mat);
+      head.position.set(0.4, 1.55, 0);
+      g.add(head);
+      /* legs */
+      for (const lx of [-0.12, 0.12]) {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.7, 0.14), mat);
+        leg.position.set(lx, 0.65, 0);
+        g.add(leg);
+      }
+      /* tail */
+      const tail = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.12, 0.15), mat);
+      tail.position.set(-0.45, 1.08, 0);
+      tail.rotation.z = -0.3;
+      g.add(tail);
+
+      g.position.set(x, 0, z);
+      scene.add(g);
+    }
+
+    [[-4,2],[4,2],[-4,-2],[4,-2],[-4,-6],[4,-6]].forEach(([x,z]) => makeDinoSilhouette(x,z));
+
+    /* Pointer lock */
+    canvas.addEventListener('click', () => {
+      if (!isLocked) canvas.requestPointerLock();
+    });
+    document.addEventListener('pointerlockchange', () => {
+      isLocked = document.pointerLockElement === canvas;
+      document.getElementById('hq-overlay').classList.toggle('hidden', isLocked);
+      document.getElementById('hq-hint').style.display = isLocked ? 'block' : 'none';
+    });
+    document.addEventListener('mousemove', e => {
+      if (!isLocked) return;
+      yawObject.rotation.y   -= e.movementX * 0.002;
+      pitchObject.rotation.x -= e.movementY * 0.002;
+      pitchObject.rotation.x  = Math.max(-1.2, Math.min(1.2, pitchObject.rotation.x));
+    });
+
+    document.addEventListener('keydown', e => {
+      switch(e.code) {
+        case 'KeyW': case 'ArrowUp':    moveF = true; break;
+        case 'KeyS': case 'ArrowDown':  moveB = true; break;
+        case 'KeyA': case 'ArrowLeft':  moveL = true; break;
+        case 'KeyD': case 'ArrowRight': moveR = true; break;
+        case 'Escape': if (isLocked) document.exitPointerLock(); break;
+      }
+    });
+    document.addEventListener('keyup', e => {
+      switch(e.code) {
+        case 'KeyW': case 'ArrowUp':    moveF = false; break;
+        case 'KeyS': case 'ArrowDown':  moveB = false; break;
+        case 'KeyA': case 'ArrowLeft':  moveL = false; break;
+        case 'KeyD': case 'ArrowRight': moveR = false; break;
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      const w = wrap.clientWidth, h = wrap.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+
+    /* HQ overlay click to enter */
+    document.getElementById('hq-overlay').addEventListener('click', () => canvas.requestPointerLock());
+
+    /* Auto-orbit when not locked */
+    let autoAngle = 0;
+
+    function animate(now) {
+      animId = requestAnimationFrame(animate);
+      const dt = Math.min((now - (clock.prev || now)) / 1000, 0.05);
+      clock.prev = now;
+
+      if (isLocked) {
+        const dir = new THREE.Vector3();
+        if (moveF) dir.z -= 1;
+        if (moveB) dir.z += 1;
+        if (moveL) dir.x -= 1;
+        if (moveR) dir.x += 1;
+        dir.normalize().applyEuler(new THREE.Euler(0, yawObject.rotation.y, 0));
+        yawObject.position.addScaledVector(dir, SPEED * dt);
+        /* Boundary clamp */
+        yawObject.position.x = Math.max(-24, Math.min(24, yawObject.position.x));
+        yawObject.position.z = Math.max(-24, Math.min(24, yawObject.position.z));
+        yawObject.position.y = 1.75;
+      } else {
+        /* Gentle auto-orbit */
+        autoAngle += 0.003;
+        yawObject.position.x = Math.sin(autoAngle) * 14;
+        yawObject.position.z = Math.cos(autoAngle) * 14;
+        yawObject.rotation.y = autoAngle + Math.PI;
+        yawObject.position.y = 1.75 + Math.sin(autoAngle * 0.5) * 0.3;
+      }
+
+      renderer.render(scene, camera);
+    }
+    animate(0);
+  }
+
+  return { build };
+})();
+
+/* Mobile nav cleanup */
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 768) {
+    const l = document.querySelector('.nav-links');
+    l.style.cssText = '';
+  }
+});
+</script>
+</body>
+</html>

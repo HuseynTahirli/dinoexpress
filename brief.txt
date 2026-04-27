@@ -1,0 +1,479 @@
+==============================================================
+SITE: Dino Express — Prehistoric Parcel Solutions™
+==============================================================
+
+ROLE / CONTEXT
+--------------
+Role: You are Chief Creative Director for the world's least competent
+delivery company.
+Context: You are launching the official website for "Dino Express" — a
+FedEx/UPS parody delivery service staffed entirely by dinosaurs in suits.
+The company is completely serious about being a professional courier service.
+The dinosaurs are equally serious. The comedy comes entirely from the
+deadpan application of corporate logistics language to creatures who are
+physically, intellectually, and emotionally unsuited for the job.
+
+The website includes a FULLY INTERACTIVE 3D first-person explorable
+corporate office built with Three.js — the centerpiece of the site.
+Users walk through the Dino Express HQ using WASD keys, explore cubicles,
+interact with dinosaur employees, and discover hidden jokes. This 3D room
+must be implemented completely in the single index.html file using Three.js
+loaded from CDN.
+
+Employee roster (each a different dinosaur species):
+- Rex Thunderjaw        — CEO, T-Rex, tiny arms, very serious, corner office
+                          can't open his own door, too proud to ask for help
+- Brachiosaurus Betty   — Head of Rooftop Delivery, always crashes through ceiling
+- Terry Raptor          — Head of Speed Delivery, too fast, always overshoots
+- Steggy Plates         — IT Department, sits on keyboard constantly
+- Trish Triceratops     — Customer Service, three horns keep poking the headset
+- Phil Pterodactyl      — Air Division, drops packages from too high
+- Anky Armstrong        — Security, tail keeps setting off metal detector
+- Diplo Longworth       — Mailroom, too long to fit, just his head pokes in
+
+BUILD STACK
+-----------
+1. Stitch (layout generation)
+2. UI UX Pro Max (style / palette / typography selection)
+3. Firecrawl (reference scrape)
+4. Magic / 21st.dev (marketing blocks)
+5. Nano Banana 2 (hero + feature imagery)
+6. Brand skill (voice + messaging)
+7. Design skill (logo, icons, OG image)
+8. Design System skill (token architecture)
+9. UI Styling skill (shadcn/ui interactive components)
+
+
+PURPOSE
+-------
+A parody delivery company website that is completely straight-faced and
+corporate. Features a first-person 3D explorable office HQ built in
+Three.js, package tracking, employee profiles, service tiers, and a
+deadpan corporate blog. The humor is entirely implicit — the site never
+winks at the audience.
+
+
+==============================================================
+STEP 2 — BRAND VOICE (for `brand` skill)
+==============================================================
+
+Voice archetype: The Oblivious Corporate — speaks exactly like FedEx or
+UPS marketing copy, completely unaware that anything is unusual about
+being a dinosaur-staffed delivery company. Press releases about T-Rex
+arm length are written in the same tone as quarterly earnings reports.
+
+Tone dimensions (scale 1–5):
+- Formal ↔ Casual:        1 (extremely formal corporate)
+- Serious ↔ Playful:      1 (deadly serious — the comedy is the seriousness)
+- Reserved ↔ Expressive:  2 (confident, measured, corporate)
+- Modern ↔ Timeless:      2 (modern corporate, timeless incompetence)
+
+Voice rules:
+- Write every line as pure corporate logistics copy. Never acknowledge
+  that dinosaurs are unusual. "Our T-Rex executive team brings 65 million
+  years of combined experience."
+- Use real logistics/shipping vocabulary: fulfillment, last-mile delivery,
+  supply chain, SLA, tracking number, proof of delivery, dimensional weight.
+- One absurd dinosaur-specific detail per section, stated matter-of-factly.
+  Example: "Our rooftop delivery division maintains a 94% accuracy rate,
+  weather and ceiling integrity permitting."
+- Never use exclamation points. This is serious business.
+- Third person for company ("Dino Express delivers"), second person for
+  customer ("your package," "your business").
+
+Words to use:   fulfillment, logistics, parcels, expedited, last-mile,
+                tracking, SLA, proof of delivery, dimensional weight,
+                hub, depot, courier, chain of custody, estimated arrival
+Words to avoid: funny, silly, crazy, wild, prehistoric (use "experienced"),
+                "roar" as a verb, any acknowledgment of absurdity
+
+Messaging framework:
+- Tagline (≤7 words):        "Delivering since the Cretaceous."
+- Value prop (≤20 words):    "Reliable parcel solutions from a team with
+                              65 million years of combined logistics experience."
+- Key phrases (3–5):          "Delivering since the Cretaceous,"
+                              "Your package. Our purpose."
+                              "Expedited. Reliable. Prehistoric."
+                              "Chain of custody, professionally maintained."
+                              "We take delivery seriously. Very seriously."
+
+
+==============================================================
+STEP 3 — DESIGN SYSTEM (for `ui-ux-pro-max` + `design-system`)
+==============================================================
+
+Style keywords:   corporate, clean, professional, trustworthy, bold,
+                  logistics, courier, slightly-too-serious, FedEx-energy,
+                  fluorescent office, chaos underneath the professionalism
+
+Preferred style direction: hyper-corporate logistics brand aesthetic —
+clean sans-serif, strong color blocking, bold tracking numbers, package
+icons, barcode motifs. Looks exactly like a real courier company website.
+The 3D office section breaks the corporate grid with chaotic fluorescent
+energy. Everything else is suspiciously normal.
+
+COLOR SYSTEM:
+- Primary:         Dino Express orange (#E8620A — FedEx/UPS courier energy)
+- Primary-dark:    deep burnt orange (#B84A00)
+- Secondary:       corporate navy (#0A1F44 — serious, trustworthy)
+- Tertiary:        safety yellow (#FFD700 — caution tape, warehouse)
+- Accent:          electric green (#00CC44 — "on time" status indicators)
+- Danger:          alert red (#CC1A00 — "DELAYED" status)
+- Surface-base:    office white (#F8F9FA — fluorescent lit)
+- Surface-raised:  light grey (#ECEEF2 — cubicle divider grey)
+- Ink:             near-black (#0D0D0D)
+- Ink-muted:       corporate grey (#5A6170)
+- Barcode-bg:      pure white (#FFFFFF)
+
+Contrast requirement: WCAG AA minimum. High contrast is part of the brand.
+
+TYPOGRAPHY:
+- Display:   Bebas Neue — bold condensed, all caps, big tracking numbers,
+             package labels, section headers. Corporate and authoritative.
+- Body:      Inter — clean, neutral, professional. The most corporate
+             readable sans-serif. 16px base.
+- Accent:    Courier New (monospace) — for tracking numbers, package IDs,
+             status codes, terminal-style text readouts.
+- Type scale: 1.333 (perfect fourth)
+- Line height: 1.45 body, 1.0 display (tight, label-like)
+
+SPACING & LAYOUT:
+- Spacing scale (4px base): 4, 8, 12, 16, 24, 32, 48, 64, 96, 128
+- Container max-width: 1280px
+- Grid: 12-col desktop, 8-col tablet, 4-col mobile
+- Section vertical rhythm: 96px desktop / 64px tablet / 48px mobile
+- Layout note: use hard straight section dividers — no curves, no diagonals.
+  This is a corporate logistics site. Everything is rectangular.
+
+RADII:
+- sm 2px  |  md 4px  |  lg 8px  |  xl 12px  |  pill 9999px
+Very tight radii — corporate, not friendly. Buttons are slightly rounded
+but not pill. Cards have barely-there radius.
+
+ELEVATION (flat corporate — minimal shadow):
+- sm  0 1px 4px   rgba(0,0,0,0.08)
+- md  0 4px 12px  rgba(0,0,0,0.10)
+- lg  0 8px 24px  rgba(0,0,0,0.12)
+Clean, professional, no drama in the shadows (only in the office).
+
+MOTION LANGUAGE (animate EVERYTHING — corporate snappy + 3D chaos):
+- Easing:       cubic-bezier(0.25, 0.46, 0.45, 0.94) — professional ease
+- Durations:    micro 100ms, standard 200ms, expressive 350ms, hero 600ms
+- Stagger:      50ms between siblings — efficient, not playful
+- Hover:        buttons darken + slight scale(1.02), 150ms
+- Tracking bar: animated progress fill on scroll-reveal, 800ms
+- Status badges: "DELAYED" badge flickers like a broken fluorescent light
+- Counter:      package count stats count up from 0, 1000ms easeOut
+- Hero:         headline types out like a corporate terminal, 800ms
+- Scroll:       section headers slide in from left, 300ms
+- 3D room:      see STEP 5 for full Three.js specs
+- Fluorescent:  subtle flicker animation on office section background, 8s loop
+- Barcode:      animated scan line sweeps across barcodes on hover, 400ms
+- prefers-reduced-motion: all transforms collapse to opacity, 200ms
+
+
+==============================================================
+STEP 4 — REFERENCE SCRAPE (for Firecrawl)
+==============================================================
+Reference URL: https://www.fedex.com/en-us/home.html
+
+Borrow: section layout rhythm, tracking input UI, service tier card
+structure, stat display patterns, corporate nav structure.
+Avoid: FedEx's actual palette — use Dino Express orange/navy instead.
+Inject dinosaur chaos into every borrowed pattern.
+
+
+==============================================================
+STEP 5 — SECTIONS & LAYOUT (for Stitch)
+==============================================================
+Section order and goal:
+
+1.  Hero            — full corporate header, animated terminal-style
+                      headline types out: "DELIVERING SINCE THE CRETACEOUS."
+                      Package tracking input bar, 2 CTAs ("Track a Package"
+                      / "Explore HQ"), animated package counter stats
+
+2.  Track           — live package tracking UI: input field, fake status
+                      timeline (Picked Up → In Transit → Out for Delivery →
+                      Delivered... Eventually), status badges, estimated
+                      arrival with absurd caveats ("weather and ceiling
+                      integrity permitting")
+
+3.  3D HQ Explorer  — THE CENTERPIECE. Full-width section with a Three.js
+                      first-person 3D explorable Dino Express corporate
+                      office. See full Three.js specifications below.
+
+4.  Services        — 3-tier service cards: Standard Stomp (3-5 business
+                      days), Expedited Claw (next day, T-Rex permitting),
+                      Pterodactyl Air (same day, altitude may vary).
+                      Corporate card grid with feature lists and pricing.
+
+5.  Employee Roster — meet the team: 8 employee profile cards with name,
+                      title, species, years of experience, performance
+                      rating, and a deadpan one-line bio. Hover reveals
+                      "incident report count."
+
+6.  Stats           — bold full-width counter section: 2,847,293 Packages
+                      Delivered, 94.2% On-Time Rate*, 65M Years Experience,
+                      3 Ceilings Replaced This Quarter. (*ceiling incidents
+                      excluded from calculation)
+
+7.  Tracking Blog   — corporate blog: "Q1 Earnings Report: Arm Length
+                      Challenges Persist," "Betty Sets New Rooftop Record,"
+                      "IT Department Keyboard Policy Updated." 3-col card grid.
+
+8.  Testimonials    — client reviews written in corporate style.
+                      "Dino Express delivered our merger documents. The
+                      ceiling in our lobby has since been repaired." — CFO,
+                      Acme Corp.
+
+9.  FAQ             — accordion, 8–10 questions: "What if my package is
+                      too small for T-Rex to grasp?" "Do you deliver to
+                      upper floors?" "Why does my tracking say 'Cretaceous
+                      Period'?" "Is the pterodactyl drop insured?"
+
+10. Contact / Footer — contact form, office hours, "Visit our HQ (hard hat
+                       recommended)," social links, legal disclaimer about
+                       ceiling damage liability.
+
+---
+THREE.JS 3D HQ EXPLORER — FULL SPECIFICATIONS
+---
+Implementation: Pure Three.js loaded from CDN in index.html. No external
+files. All geometry procedurally generated or using Three.js primitives.
+All textures generated programmatically (canvas textures). No image imports.
+
+Scene: A fluorescent-lit open-plan corporate office. Low ceilings (except
+where Betty has been). Cubicle dividers. Flickering overhead lights.
+Coffee-stained carpet. Motivational posters on walls. Package boxes
+everywhere. Chaos energy, corporate aesthetic.
+
+Controls:
+- WASD or Arrow Keys: walk forward/back/strafe
+- Mouse drag: look around (pointer lock on click)
+- E key: interact with nearest object
+- ESC: release pointer lock
+- Mobile: on-screen joystick + swipe to look
+
+Camera: first-person, eye height 1.7m, collision detection against walls
+and large objects. Smooth movement with slight head bob while walking.
+
+Room dimensions: 30m wide × 20m deep × 3m tall (low corporate ceiling)
+
+Objects to include (all built from Three.js primitives + canvas textures):
+- Cubicle grid (8 cubicles): grey divider walls, desk, monitor, keyboard,
+  rolling chair. Each cubicle has a nameplate.
+- Rex's corner office: glass walls (transparent material), bigger desk,
+  tiny arm extensions visible on his chair armrests, "CEO" sign, closed door
+  he can't open (interactive — clicking plays a frustrated roar sound effect
+  via Web Audio API)
+- Fluorescent light fixtures on ceiling: long rectangular boxes, white
+  emissive material, one flickering (animated intensity)
+- Package boxes: scattered everywhere, stacked in corners, some crushed,
+  some with "FRAGILE" written on them (canvas texture)
+- Water cooler: cylindrical, blue, knocked slightly sideways
+- Coffee machine: rectangular, has a dent at tail-swipe height
+- Motivational posters on walls (canvas texture text):
+  "TEAMWORK MAKES THE DREAM WORK"
+  "FAILURE IS NOT AN OPTION (CEILING REPAIRS ARE)"
+  "65 MILLION YEARS OF EXPERIENCE"
+  "HAVE YOU FILED YOUR INCIDENT REPORT TODAY?"
+- Hole in ceiling (from Betty): broken ceiling tiles, dramatic lighting
+  through the gap
+- IT corner: monitors everywhere, Steggy's keyboard is enormous and dented
+- Front desk: reception area, package intake counter, "TAKE A NUMBER" sign
+- Exit sign (red, glowing emissive)
+- Carpet: dark blue-grey plane with subtle grid texture (canvas)
+- Windows on one wall: outside shows a parking lot where a Brachiosaurus
+  neck is visible through the window
+
+Interactive objects (press E to interact):
+- Rex's office door: plays Web Audio API "frustrated roar" + door rattles
+- Coffee machine: plays "gurgle" sound + steam particle effect
+- Steggy's keyboard: plays "clatter" + screen flashes
+- Package marked "FRAGILE": plays crunch sound + package squishes
+- Motivational poster: displays tooltip with extended corporate absurdity
+- Hole in ceiling: displays "Incident Report #847 — B. Betty — OPEN"
+
+Lighting:
+- Ambient: soft white, low intensity (0.3)
+- Fluorescent panels: RectAreaLight or PointLight, cool white (#F0F4FF),
+  high intensity, one with flickering setInterval animation
+- Rex's office: warmer light (#FFF8E8) — executives get better lighting
+- Hole in ceiling: bright daylight shaft (DirectionalLight from above)
+- Screen glow: monitors emit soft blue-white light
+
+Performance:
+- InstancedMesh for repeated objects (boxes, chairs)
+- Frustum culling enabled
+- Shadow map: PCFSoftShadowMap, 1024px, only key shadows
+- Target 60fps on mid-range laptop
+- Show FPS counter in corner (dev-friendly)
+- Fog: slight linear fog for depth (FogLinear, near 15, far 35)
+
+HUD overlay (HTML over canvas):
+- Crosshair (CSS, centered)
+- "WASD to move | Mouse to look | E to interact" hint (fades after 5s)
+- Interact prompt: "[E] Open Door" appears when near interactive object
+- Mini-map: top-right corner, simple 2D top-down dot showing player position
+- "DINO EXPRESS HQ" watermark bottom-left
+
+
+==============================================================
+STEP 6 — IMAGERY (for Nano Banana 2)
+==============================================================
+Global art direction: Corporate realism with dinosaur absurdity. Think
+actual FedEx/UPS marketing photography — clean, professional, bright —
+but every image has dinosaurs in suits doing corporate things badly.
+Consistent orange/navy palette. No cartoon style — photorealistic
+corporate photography aesthetic with dinosaur subjects.
+
+Fallback: bold flat vector illustration, corporate style, orange/navy,
+clean and graphic. Still dinosaurs in suits, still deadpan.
+
+Aspect ratios:
+- Hero:           16:9
+- Service cards:  4:3
+- Employee cards: 3:4
+- Blog cards:     16:9
+- OG/social:      1200×630
+
+Per-image prompts:
+- Hero          — professional corporate lobby of a delivery company,
+                  orange and navy branding everywhere, a T-Rex in a suit
+                  behind the front desk looking very serious, packages
+                  stacked neatly, fluorescent lighting, photorealistic
+- Services      — T-Rex in business suit attempting to pick up a small
+                  parcel with tiny arms, very focused expression,
+                  corporate warehouse background, orange branded uniform
+- Employee hero — Brachiosaurus in a hard hat and high-vis vest on a
+                  rooftop, looking professional, cityscape behind her,
+                  a package dangling from her mouth, overcast sky
+- Blog          — corporate conference room, several dinosaurs in suits
+                  around a table, PowerPoint presentation visible,
+                  everyone taking notes, completely normal meeting
+- Stats         — wide shot of a corporate warehouse floor, dinosaurs
+                  in branded uniforms operating forklifts (poorly),
+                  packages everywhere, fluorescent overhead lighting
+
+
+==============================================================
+STEP 7 — BRAND ASSETS (for `design` skill)
+==============================================================
+
+LOGO brief:
+- Concept:    a T-Rex silhouette holding a package (with its tiny arms,
+              barely gripping it), inside a shield or diamond shape.
+              Corporate, bold, slightly too serious.
+- Wordmark:   "DINO EXPRESS" in Bebas Neue, wide tracking, orange.
+              "Prehistoric Parcel Solutions™" in Inter small caps beneath.
+- Variants:   primary (full), horizontal, icon-only, monochrome, inverse.
+- Export:     SVG primary, PNG @2x, favicon 32/48/180px.
+
+ICON SET (SVG, 2px stroke, square caps, corporate and utilitarian):
+- package-box      (Hero / tracking)
+- t-rex-arm        (Services — tiny arm holding package)
+- clock-delivery   (Expedited service)
+- pterodactyl      (Air division)
+- barcode          (Tracking)
+- building-hq      (About / HQ Explorer)
+- chart-bar        (Stats)
+- hard-hat         (Safety / Betty)
+- clipboard        (Blog / reports)
+- question-mark    (FAQ)
+- envelope-stamp   (Contact)
+
+OG / SOCIAL CARD (1200×630):
+- Orange background, navy strip along bottom, logo top-left in white,
+  tagline "DELIVERING SINCE THE CRETACEOUS." centered in Bebas Neue,
+  T-Rex in suit right-60%, very serious expression.
+- Safe-area padding 64px.
+
+
+==============================================================
+STEP 8 — INTERACTIVE COMPONENTS (for `ui-styling` / shadcn)
+==============================================================
+
+Required shadcn/ui primitives:
+- Accordion     (FAQ)
+- Dialog        (Employee incident report modal, package detail modal)
+- Form+Input    (Package tracking input, contact form)
+- Select        (Service type, package size)
+- Carousel      (Testimonials, blog posts)
+- Card          (Services, employees, blog)
+- Tabs          (Services: Standard / Expedited / Air)
+- Tooltip       (Stats footnotes, employee incident count)
+- Badge         (ON TIME, DELAYED, CEILING INCIDENT, NEW HIRE)
+- Toast         (Tracking submitted, form sent)
+- Progress      (Package tracking timeline bar)
+
+Interaction states on every element:
+default, hover, active, focus-visible, disabled, loading.
+
+Focus-visible: 2px orange ring, 2px offset, matching border radius.
+
+Special interactions:
+- Tracking input:   submit triggers animated status timeline, 800ms fill
+- DELAYED badge:    CSS flicker animation like broken fluorescent, loop
+- Employee cards:   hover reveals incident report count in red badge
+- Barcode elements: animated scan line on hover, 400ms sweep
+- Stats counters:   count up from 0 on scroll-reveal, 1000ms easeOut
+- Service tabs:     instant crossfade, 200ms
+- Blog cards:       hover lifts + shows "READ REPORT" overlay, 200ms
+- 3D HQ button:     pulses orange glow to draw attention, 2s loop
+
+
+==============================================================
+STEP 9 — ASSEMBLE & ANIMATE (final index.html)
+==============================================================
+
+CRITICAL — THREE.JS IMPLEMENTATION:
+The 3D HQ Explorer must be fully implemented in index.html using:
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+All geometry, textures, controls, and interactions must be self-contained.
+No external files. No image imports. Canvas textures only.
+The 3D section should be at least 600px tall on desktop, full-width.
+Include a "ENTER HQ" button that initializes the Three.js scene on click
+(do not autostart — wait for user interaction for performance).
+
+RESPONSIVE BREAKPOINTS: 640 (sm), 1024 (lg), 1280 (xl). Mobile-first.
+
+PERFORMANCE BUDGET:
+- LCP < 2.5s (3D section lazy-initialized on interaction)
+- CLS < 0.05
+- Lazy-load all below-fold imagery
+- Preload hero image and Bebas Neue font
+- Three.js loads async, does not block page render
+
+SEO / META:
+- <title>Dino Express — Delivering Since the Cretaceous</title>
+- meta description: value prop from Step 2 (≤155 chars)
+- OG + Twitter card tags
+- JSON-LD: DeliveryService schema
+
+ACCESSIBILITY:
+- Landmark regions: header, nav, main, footer, section[aria-label]
+- Skip-to-content link
+- Alt text on every image
+- 3D section: aria-label="Interactive 3D office explorer. Use WASD to move."
+- prefers-reduced-motion: disable 3D autoplay, reduce particle effects
+- Tap targets ≥ 44×44px
+- Form labels always visible
+
+ANIMATION — ANIMATE EVERYTHING:
+- Hero headline:    types out character by character, Courier New,
+                    cursor blinks, 800ms total, corporate terminal feel
+- Hero stats:       count up after headline completes, 1000ms
+- Tracking bar:     animated fill on submit, status dots light up, 800ms
+- Section reveals:  translateY(20px)→0 + fade, 300ms, 50ms stagger,
+                    IntersectionObserver threshold 0.15
+- DELAYED badge:    flicker keyframe, random interval 4–8s, 100ms flicker
+- Fluorescent bg:   subtle brightness pulse on 3D section header, 8s loop
+- Barcode scan:     white line sweeps on hover, 400ms
+- Employee hover:   incident count badge slides in from right, 200ms
+- Stats counters:   requestAnimationFrame count-up, 1000ms easeOutExpo
+- Blog hover:       overlay slides up, "READ REPORT" in Bebas Neue, 200ms
+- 3D head bob:      subtle camera Y oscillation while walking, amplitude 0.05
+- 3D footstep:      Web Audio API click sound on step, every 0.5s of movement
+- Scroll progress:  orange progress bar at top of viewport
+- Footer:           "™" trademark symbol rotates slowly, 20s loop (very subtle)

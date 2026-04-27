@@ -1,0 +1,29 @@
+{
+  "pipeline": "/animated-website",
+  "generatedAt": "2026-04-26T23:00:00Z",
+  "briefSource": "arguments",
+  "mcp": {
+    "stitch": "fired",
+    "firecrawl": "skipped",
+    "magic": "skipped"
+  },
+  "skills": {
+    "brand": "fired",
+    "ui-ux-pro-max": "fired",
+    "design-system": "fired",
+    "design": "fell-back",
+    "ui-styling": "fired",
+    "nano-banana-2": "fired"
+  },
+  "images": {
+    "hero": "tier-1",
+    "trex-express": "tier-1",
+    "pterodactyl-air": "tier-1",
+    "brachiosaurus-freight": "tier-1",
+    "triceratops-ground": "tier-1",
+    "team": "tier-1",
+    "stats-office": "tier-1",
+    "blog-header": "tier-1",
+    "logo": "tier-1"
+  }
+}
